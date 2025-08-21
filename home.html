@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ROBOXTIMES - Home</title>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif;}
+    body{display:flex;height:100vh;background:#0a0a0a;color:#f5f5f5;overflow:hidden;}
+    #tsparticles{position:fixed;width:100%;height:100%;z-index:-1;}
+    .sidebar{width:250px;background:rgba(20,20,20,0.95);padding:20px;display:flex;flex-direction:column;}
+    .sidebar h2{color:#00d9ff;margin-bottom:30px;text-align:center;text-shadow:0 0 10px #00d9ff;}
+    .sidebar a{text-decoration:none;color:#ddd;padding:12px 15px;margin:5px 0;border-radius:8px;transition:0.3s;}
+    .sidebar a:hover{background:#00d9ff;color:#000;}
+    .main{flex:1;padding:20px;overflow-y:auto;}
+    .header{background:rgba(30,30,30,0.9);padding:15px;border-radius:10px;margin-bottom:20px;
+            display:flex;justify-content:space-between;align-items:center;
+            box-shadow:0 2px 6px rgba(0,0,0,0.6);}
+    .header h1{font-size:22px;color:#00d9ff;}
+    .welcome{font-size:18px;margin:20px 0;}
+    .card{background:rgba(36,36,36,0.9);padding:20px;margin-bottom:20px;border-radius:12px;
+          box-shadow:0 2px 6px rgba(0,0,0,0.6);}
+    .card h3{color:#00d9ff;margin-bottom:10px;}
+  </style>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <div id="tsparticles"></div>
+  <div class="sidebar">
+    <h2>ROBOXTIMES</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="home.html">🏡 Home</a>
+    <a href="projects.html">🤖 Projects</a>
+    <a href="students.html">👨‍🎓 Students</a>
+    <a href="research.html">🔬 Research</a>
+    <a href="community.html">🌍 Community</a>
+    <a href="analytics.html">📊 Analytics</a>
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="logout.html">🚪 Logout</a>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>Home</h1>
+      <p>Welcome to ROBOXTIMES Institute</p>
+    </div>
+    <p class="welcome">At ROBOXTIMES, we are committed to advancing robotics, artificial intelligence, and automation. Explore our projects, connect with students, and join our global community.</p>
+    <div class="card">
+      <h3>Our Mission</h3>
+      <p>To inspire innovation and empower students & researchers in the field of robotics.</p>
+    </div>
+    <div class="card">
+      <h3>Why Choose Us?</h3>
+      <p>ROBOXTIMES combines cutting-edge technology with hands-on learning opportunities for real-world impact.</p>
+    </div>
+  </div>
+
+  <script>
+    tsParticles.load("tsparticles", {
+      particles:{color:{value:"#00d9ff"},links:{enable:true,color:"#00d9ff"},move:{enable:true,speed:2},
+                 number:{value:80},opacity:{value:0.5},size:{value:{min:1,max:5}}},
+      interactivity:{events:{onHover:{enable:true,mode:"repulse"},onClick:{enable:true,mode:"push"}},
+                     modes:{repulse:{distance:100},push:{quantity:4}}},
+      detectRetina:true
+    });
+  </script>
+</body>
+</html>

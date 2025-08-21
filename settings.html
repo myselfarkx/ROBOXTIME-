@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ROBOXTIMES - Settings</title>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif;}
+    body{display:flex;height:100vh;background:#0a0a0a;color:#f5f5f5;overflow:hidden;}
+    #tsparticles{position:fixed;width:100%;height:100%;z-index:-1;}
+    .sidebar{width:250px;background:rgba(20,20,20,0.95);padding:20px;display:flex;flex-direction:column;}
+    .sidebar h2{color:#00d9ff;margin-bottom:30px;text-align:center;text-shadow:0 0 10px #00d9ff;}
+    .sidebar a{text-decoration:none;color:#ddd;padding:12px 15px;margin:5px 0;border-radius:8px;transition:0.3s;}
+    .sidebar a:hover{background:#00d9ff;color:#000;}
+    .main{flex:1;padding:20px;overflow-y:auto;}
+    .header{background:rgba(30,30,30,0.9);padding:15px;border-radius:10px;margin-bottom:20px;
+            display:flex;justify-content:space-between;align-items:center;
+            box-shadow:0 2px 6px rgba(0,0,0,0.6);}
+    .header h1{font-size:22px;color:#00d9ff;}
+    .settings-section{background:rgba(36,36,36,0.9);padding:20px;border-radius:12px;margin-bottom:20px;
+                      box-shadow:0 2px 6px rgba(0,0,0,0.6);}
+    .settings-section h3{color:#00d9ff;margin-bottom:15px;}
+    label{display:block;margin:10px 0 5px;color:#ddd;}
+    input,textarea,select{width:100%;padding:10px;border:none;border-radius:8px;background:#1c1c1c;color:#f5f5f5;}
+    textarea{resize:none;height:80px;}
+    button{margin-top:10px;padding:10px 15px;background:#00d9ff;color:#000;font-weight:bold;
+           border:none;border-radius:8px;cursor:pointer;transition:0.3s;}
+    button:hover{background:#00aacc;}
+  </style>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <div id="tsparticles"></div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>ROBOXTIMES</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="home.html">🏡 Home</a>
+    <a href="projects.html">🤖 Projects</a>
+    <a href="students.html">👨‍🎓 Students</a>
+    <a href="research.html">🔬 Research</a>
+    <a href="community.html">🌍 Community</a>
+    <a href="analytics.html">📊 Analytics</a>
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="logout.html">🚪 Logout</a>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="header">
+      <h1>Settings</h1>
+      <p>Update all page data ⚙️</p>
+    </div>
+
+    <!-- Home -->
+    <div class="settings-section">
+      <h3>🏡 Home Page</h3>
+      <label>Welcome Title</label>
+      <input type="text" id="homeTitle" placeholder="Enter welcome title"/>
+      <label>Description</label>
+      <textarea id="homeDesc" placeholder="Enter description"></textarea>
+      <button onclick="saveData('home')">Save Home Settings</button>
+    </div>
+
+    <!-- Projects -->
+    <div class="settings-section">
+      <h3>🤖 Projects Page</h3>
+      <label>Project Highlight</label>
+      <input type="text" id="projHighlight" placeholder="Enter project highlight"/>
+      <label>Featured Description</label>
+      <textarea id="projDesc" placeholder="Enter description"></textarea>
+      <button onclick="saveData('projects')">Save Project Settings</button>
+    </div>
+
+    <!-- Students -->
+    <div class="settings-section">
+      <h3>👨‍🎓 Students Page</h3>
+      <label>Student Spotlight</label>
+      <input type="text" id="studentHighlight" placeholder="Enter student name"/>
+      <label>Achievement</label>
+      <textarea id="studentDesc" placeholder="Enter student achievement"></textarea>
+      <button onclick="saveData('students')">Save Student Settings</button>
+    </div>
+
+    <!-- Research -->
+    <div class="settings-section">
+      <h3>🔬 Research Page</h3>
+      <label>Research Title</label>
+      <input type="text" id="researchTitle" placeholder="Enter research title"/>
+      <label>Summary</label>
+      <textarea id="researchDesc" placeholder="Enter research summary"></textarea>
+      <button onclick="saveData('research')">Save Research Settings</button>
+    </div>
+
+    <!-- Community -->
+    <div class="settings-section">
+      <h3>🌍 Community Page</h3>
+      <label>Community Event</label>
+      <input type="text" id="commEvent" placeholder="Enter event name"/>
+      <label>Details</label>
+      <textarea id="commDesc" placeholder="Enter event details"></textarea>
+      <button onclick="saveData('community')">Save Community Settings</button>
+    </div>
+
+    <!-- Analytics -->
+    <div class="settings-section">
+      <h3>📊 Analytics Page</h3>
+      <label>Active Students Count</label>
+      <input type="number" id="analyticsStudents" placeholder="Enter number"/>
+      <label>Monthly Papers</label>
+      <input type="number" id="analyticsPapers" placeholder="Enter number"/>
+      <button onclick="saveData('analytics')">Save Analytics Settings</button>
+    </div>
+  </div>
+
+  <!-- tsParticles Background -->
+  <script>
+    tsParticles.load("tsparticles", {
+      particles:{color:{value:"#00d9ff"},links:{enable:true,color:"#00d9ff"},move:{enable:true,speed:2},
+                 number:{value:80},opacity:{value:0.5},size:{value:{min:1,max:5}}},
+      interactivity:{events:{onHover:{enable:true,mode:"repulse"},onClick:{enable:true,mode:"push"}},
+                     modes:{repulse:{distance:100},push:{quantity:4}}},
+      detectRetina:true
+    });
+
+    // Save data to localStorage
+    function saveData(section){
+      if(section==="home"){
+        localStorage.setItem("homeTitle", document.getElementById("homeTitle").value);
+        localStorage.setItem("homeDesc", document.getElementById("homeDesc").value);
+      }
+      if(section==="projects"){
+        localStorage.setItem("projHighlight", document.getElementById("projHighlight").value);
+        localStorage.setItem("projDesc", document.getElementById("projDesc").value);
+      }
+      if(section==="students"){
+        localStorage.setItem("studentHighlight", document.getElementById("studentHighlight").value);
+        localStorage.setItem("studentDesc", document.getElementById("studentDesc").value);
+      }
+      if(section==="research"){
+        localStorage.setItem("researchTitle", document.getElementById("researchTitle").value);
+        localStorage.setItem("researchDesc", document.getElementById("researchDesc").value);
+      }
+      if(section==="community"){
+        localStorage.setItem("commEvent", document.getElementById("commEvent").value);
+        localStorage.setItem("commDesc", document.getElementById("commDesc").value);
+      }
+      if(section==="analytics"){
+        localStorage.setItem("analyticsStudents", document.getElementById("analyticsStudents").value);
+        localStorage.setItem("analyticsPapers", document.getElementById("analyticsPapers").value);
+      }
+      alert("✅ " + section.charAt(0).toUpperCase() + section.slice(1) + " settings updated!");
+    }
+
+    // Load data into fields
+    window.onload=function(){
+      document.getElementById("homeTitle").value=localStorage.getItem("homeTitle")||"";
+      document.getElementById("homeDesc").value=localStorage.getItem("homeDesc")||"";
+      document.getElementById("projHighlight").value=localStorage.getItem("projHighlight")||"";
+      document.getElementById("projDesc").value=localStorage.getItem("projDesc")||"";
+      document.getElementById("studentHighlight").value=localStorage.getItem("studentHighlight")||"";
+      document.getElementById("studentDesc").value=localStorage.getItem("studentDesc")||"";
+      document.getElementById("researchTitle").value=localStorage.getItem("researchTitle")||"";
+      document.getElementById("researchDesc").value=localStorage.getItem("researchDesc")||"";
+      document.getElementById("commEvent").value=localStorage.getItem("commEvent")||"";
+      document.getElementById("commDesc").value=localStorage.getItem("commDesc")||"";
+      document.getElementById("analyticsStudents").value=localStorage.getItem("analyticsStudents")||"";
+      document.getElementById("analyticsPapers").value=localStorage.getItem("analyticsPapers")||"";
+    };
+  </script>
+</body>
+</html>

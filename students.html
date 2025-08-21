@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ROBOXTIMES - Students</title>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif;}
+    body{display:flex;height:100vh;background:#0a0a0a;color:#f5f5f5;overflow:hidden;}
+    #tsparticles{position:fixed;width:100%;height:100%;z-index:-1;}
+    .sidebar{width:250px;background:rgba(20,20,20,0.95);padding:20px;display:flex;flex-direction:column;}
+    .sidebar h2{color:#00d9ff;margin-bottom:30px;text-align:center;text-shadow:0 0 10px #00d9ff;}
+    .sidebar a{text-decoration:none;color:#ddd;padding:12px 15px;margin:5px 0;border-radius:8px;transition:0.3s;}
+    .sidebar a:hover{background:#00d9ff;color:#000;}
+    .main{flex:1;padding:20px;overflow-y:auto;}
+    .header{background:rgba(30,30,30,0.9);padding:15px;border-radius:10px;margin-bottom:20px;
+            display:flex;justify-content:space-between;align-items:center;
+            box-shadow:0 2px 6px rgba(0,0,0,0.6);}
+    .header h1{font-size:22px;color:#00d9ff;}
+    table{width:100%;border-collapse:collapse;background:rgba(36,36,36,0.9);border-radius:10px;overflow:hidden;}
+    th,td{padding:12px;text-align:left;border-bottom:1px solid #333;}
+    th{background:#00d9ff;color:#000;}
+    tr:hover{background:rgba(255,255,255,0.05);}
+  </style>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <div id="tsparticles"></div>
+  <div class="sidebar">
+    <h2>ROBOXTIMES</h2>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="home.html">🏡 Home</a>
+    <a href="projects.html">🤖 Projects</a>
+    <a href="students.html">👨‍🎓 Students</a>
+    <a href="research.html">🔬 Research</a>
+    <a href="community.html">🌍 Community</a>
+    <a href="analytics.html">📊 Analytics</a>
+    <a href="settings.html">⚙️ Settings</a>
+    <a href="logout.html">🚪 Logout</a>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>Students</h1>
+      <p>Meet our Innovators 👩‍🎓👨‍🎓</p>
+    </div>
+    <table>
+      <tr>
+        <th>Name</th><th>Course</th><th>Year</th>
+      </tr>
+      <tr><td>Arjun Mehta</td><td>Robotics Engineering</td><td>3rd Year</td></tr>
+      <tr><td>Priya Singh</td><td>AI & Automation</td><td>2nd Year</td></tr>
+      <tr><td>Ravi Kumar</td><td>Computer Vision</td><td>Final Year</td></tr>
+    </table>
+  </div>
+
+  <script>
+    tsParticles.load("tsparticles", {
+      particles:{color:{value:"#00d9ff"},links:{enable:true,color:"#00d9ff"},move:{enable:true,speed:2},
+                 number:{value:80},opacity:{value:0.5},size:{value:{min:1,max:5}}},
+      interactivity:{events:{onHover:{enable:true,mode:"repulse"},onClick:{enable:true,mode:"push"}},
+                     modes:{repulse:{distance:100},push:{quantity:4}}},
+      detectRetina:true
+    });
+  </script>
+</body>
+</html>
